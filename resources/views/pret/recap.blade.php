@@ -21,6 +21,7 @@
                 <li class="list-group-item d-flex justify-content-between">
                     <strong>Montant du crédit :</strong>
                     <span class="text-success fw-bold">{{ number_format($data['montant'], 2, ',', ' ') }} {{ $data['devise'] }}</span>
+
                 </li>
                 <li class="list-group-item d-flex justify-content-between">
                     <strong>Durée de remboursement :</strong>
@@ -67,24 +68,25 @@
     </div>
 
     <!-- Bouton de Confirmation -->
-    <form method="POST" action="{{ route('pret.demande') }}">
-        @csrf
-        @foreach ($data as $key => $value)
-            <input type="hidden" name="{{ $key }}" value="{{ $value }}">
-        @endforeach
+<form method="POST" action="{{ route('pret.demande.submit') }}">
+    @csrf
+    @foreach ($data as $key => $value)
+        <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+    @endforeach
 
-        <input type="hidden" name="mensualite" value="{{ $mensualite }}">
-        <input type="hidden" name="totalInterets" value="{{ $totalInterets }}">
-        <input type="hidden" name="totalRembourser" value="{{ $totalRembourser }}">
-        <input type="hidden" name="dureeMois" value="{{ $dureeMois }}">
-        <input type="hidden" name="tauxAnnuel" value="{{ $tauxAnnuel }}">
+    <input type="hidden" name="mensualite" value="{{ $mensualite }}">
+    <input type="hidden" name="totalInterets" value="{{ $totalInterets }}">
+    <input type="hidden" name="totalRembourser" value="{{ $totalRembourser }}">
+    <input type="hidden" name="dureeMois" value="{{ $dureeMois }}">
+    <input type="hidden" name="tauxAnnuel" value="{{ $tauxAnnuel }}">
 
-        <div class="text-center">
-            <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm rounded-pill">
-                <i class="bi bi-check-circle-fill"></i> Confirmer la demande
-            </button>
-        </div>
-    </form>
+    <div class="text-center">
+        <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm rounded-pill">
+            <i class="bi bi-check-circle-fill"></i> Confirmer la demande
+        </button>
+    </div>
+</form>
+
     <!-- Modal confirmation -->
 <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog modal-dialog-centered">

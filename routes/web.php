@@ -8,14 +8,15 @@ use App\Http\Controllers\PretController;
 use App\Http\Controllers\SupportController;
 use App\Http\Controllers\ChatController;
 
+// Afficher le formulaire de demande
+Route::get('/pret/demande', [PretController::class, 'showForm'])->name('pret.demande');
 
-Route::get('/demande', [PretController::class, 'showForm'])->name('pret.demande.form');
-Route::post('/demande', [PretController::class, 'postForm'])->name('pret.demande'); 
-Route::post('/demande/confirm', [PretController::class, 'confirmDemande'])->name('pret.demande.confirm');
+// Afficher la page récapitulatif
+Route::post('/pret/demande/recap', [PretController::class, 'recap'])->name('pret.demande.recap');
 
-Route::get('/demander-pret', function () {
-    return view('pret.demande'); // Vue avec ton formulaire complet
-})->name('pret.demander');
+// Soumettre définitivement la demande
+Route::post('/pret/demande/submit', [PretController::class, 'submitForm'])->name('pret.demande.submit');
+
 
 /*
 |--------------------------------------------------------------------------
